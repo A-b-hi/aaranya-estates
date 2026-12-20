@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Admin Dashboard | Aaranya Estates</title>
+    <link rel="stylesheet" href="/admin-assets/admin.css">
+    <script src="/admin-assets/admin.js" defer></script>
+</head>
+<body>
+
+<section id="loginScreen" class="login-screen">
+    <div class="login-card">
+        <p class="brand">AARANYA ESTATES</p>
+        <h1>Welcome back</h1>
+        <p>Sign in to your management portal.</p>
+
+        <form id="loginForm">
+            <label for="username">Username</label>
+            <input id="username" type="text"
+                   autocomplete="username" required>
+
+            <label for="password">Password</label>
+            <input id="password" type="password"
+                   autocomplete="current-password" required>
+
+            <button type="submit">Sign in</button>
+            <p id="loginError" role="alert"></p>
+        </form>
+    </div>
+</section>
+
+<div id="dashboard" hidden>
+    <aside class="sidebar">
+        <h2>Aaranya</h2>
+        <p>Management Portal</p>
+
+        <nav>
+            <a href="#overview">Overview</a>
+            <a href="#leads">Lead Management</a>
+            <a href="/website" target="_blank"
+               rel="noopener noreferrer">View Website</a>
+        </nav>
+
+        <button id="logoutBtn">Sign out</button>
+        <small>Powered by EstateFlow</small>
+    </aside>
+
+    <main class="main-content">
+        <header id="overview">
+            <p>ADMINISTRATION</p>
+            <h1>Dashboard Overview</h1>
+            <p>Manage enquiries and property leads.</p>
+        </header>
+
+        <section class="stats-grid">
+            <article class="stat-card">
+                <p>Total Leads</p>
+                <h2 id="totalLeads">0</h2>
+            </article>
+
+            <article class="stat-card">
+                <p>New Leads</p>
+                <h2 id="newLeads">0</h2>
+            </article>
+
+            <article class="stat-card">
+                <p>Viewing Requests</p>
+                <h2 id="viewingLeads">0</h2>
+            </article>
+
+            <article class="stat-card">
+                <p>Converted Leads</p>
+                <h2 id="convertedLeads">0</h2>
+            </article>
+        </section>
+
+        <section id="leads" class="leads-section">
+            <div class="section-heading">
+                <h2>Lead Management</h2>
+                <button id="refreshBtn">Refresh</button>
+            </div>
+
+            <div class="filters">
+                <input id="searchInput" type="search"
+                       placeholder="Search leads..."
+                       aria-label="Search leads">
+
+                <select id="statusFilter" aria-label="Filter by status">
+                    <option value="">All statuses</option>
+                    <option value="new">New</option>
+                    <option value="contacted">Contacted</option>
+                    <option value="qualified">Qualified</option>
+                    <option value="converted">Converted</option>
+                    <option value="closed">Closed</option>
+                </select>
+
+                <select id="typeFilter" aria-label="Filter by enquiry type">
+                    <option value="">All enquiries</option>
+                    <option value="general">General</option>
+                    <option value="property">Property</option>
+                    <option value="viewing">Viewing</option>
+                </select>
+            </div>
+
+            <p id="dashboardMessage" role="status"></p>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Customer</th>
+                            <th>Contact</th>
+                            <th>Enquiry</th>
+                            <th>Property</th>
+                            <th>Received</th>
+                            <th>Status</th>
+                            <th>Details</th>
+                        </tr>
+                    </thead>
+                    <tbody id="leadsTable"></tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+</div>
+
+<dialog id="leadDialog">
+    <h2>Enquiry Details</h2>
+    <div id="leadDetails"></div>
+    <button id="closeDialog">Close</button>
+</dialog>
+
+</body>
+</html>

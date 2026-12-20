@@ -1,0 +1,24 @@
+# Python environment
+.venv/
+__pycache__/
+*.pyc
+
+# Databases
+*.db
+*.db-wal
+*.db-shm
+*.db-journal
+
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Backups
+*.backup.*
+
+# Logs
+*.log
+
+# Development files
+.vscode/
